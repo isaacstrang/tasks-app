@@ -2,3 +2,7 @@
 .superpowers/
 node_modules/
 test/shots/
+capture/functions/model.generated.js
+capture/functions/node_modules/
+capture/.firebase/
+capture/firebase-debug.log
