@@ -93,11 +93,11 @@ Nothing else is built until this passes. If voice mode cannot call tools, stop a
 
 - [x] **Step 1 [Terminal]:** `git switch -c capture-connector main`, then commit the spec and this plan. Done 13 Dec 2026
 - [x] **Step 2 [Terminal]:** Create the project: `firebase projects:create vault-capture-<4 random letters> --display-name "Vault Capture"`. Write the id into `capture/.firebaserc`. Done 13 Dec 2026: the project id is `vault-capture-xuwf`, which is what `<id>` means everywhere below
-- [ ] **Step 3 [Browser]:** In the Firebase console, open the new project, choose Upgrade, select the Blaze plan and Isaac's existing billing account. Stop before the final confirm button and ask Isaac to confirm in chat, stating that it links billing and what the expected cost is (cents a month at most). Then set a budget alert of 1 dollar on that project in Google Cloud Billing
-- [ ] **Step 4 [Terminal]:** Create the key without showing it: `openssl rand -hex 32 | firebase functions:secrets:set CAPTURE_KEY --data-file=- --project <id>`
-- [ ] **Step 5 [Terminal]:** Write `server.js` with one tool, `ping`, no arguments, returning the text `pong`. Write `index.js`: `onRequest({ region:"us-central1", secrets:[CAPTURE_KEY], maxInstances:2, timeoutSeconds:30, memory:"256MiB", invoker:"public" })`. It answers only `POST /mcp/<key>`, compares the key with `crypto.timingSafeEqual`, and returns a bare 404 for everything else. A new stateless transport and server per request
-- [ ] **Step 6 [Terminal]:** Write `connector-url.sh`: reads the secret with `firebase functions:secrets:access CAPTURE_KEY`, builds `https://us-central1-<id>.cloudfunctions.net/capture/mcp/<key>`, pipes it to `pbcopy`, and prints only "Connector address copied to clipboard"
-- [ ] **Step 7 [Terminal]:** Ask Isaac for the go-ahead, then `cd capture && firebase deploy --only functions`. Verify: `curl -s -o /dev/null -w "%{http_code}" -X POST <function url>/mcp/wrong` prints `404`
+- [x] **Step 3 [Browser]:** In the Firebase console, open the new project, choose Upgrade, select the Blaze plan and Isaac's existing billing account. Stop before the final confirm button and ask Isaac to confirm in chat, stating that it links billing and what the expected cost is (cents a month at most). Then set a budget alert of 1 dollar on that project in Google Cloud Billing
+- [x] **Step 4 [Terminal]:** Create the key without showing it: `openssl rand -hex 32 | firebase functions:secrets:set CAPTURE_KEY --data-file=- --project <id>`
+- [x] **Step 5 [Terminal]:** Write `server.js` with one tool, `ping`, no arguments, returning the text `pong`. Write `index.js`: `onRequest({ region:"us-central1", secrets:[CAPTURE_KEY], maxInstances:2, timeoutSeconds:30, memory:"256MiB", invoker:"public" })`. It answers only `POST /mcp/<key>`, compares the key with `crypto.timingSafeEqual`, and returns a bare 404 for everything else. A new stateless transport and server per request
+- [x] **Step 6 [Terminal]:** Write `connector-url.sh`: reads the secret with `firebase functions:secrets:access CAPTURE_KEY`, builds `https://us-central1-<id>.cloudfunctions.net/capture/mcp/<key>`, pipes it to `pbcopy`, and prints only "Connector address copied to clipboard"
+- [x] **Step 7 [Terminal]:** Ask Isaac for the go-ahead, then `cd capture && firebase deploy --only functions`. Verify: `curl -s -o /dev/null -w "%{http_code}" -X POST <function url>/mcp/wrong` prints `404`
 - [ ] **Step 8 [Browser + Isaac]:** Cowork opens claude.ai, Settings, Connectors, Add custom connector, names it `Vault Capture`, and stops with the address field focused. Isaac runs `capture/scripts/connector-url.sh` in his terminal, pastes into the field and clicks Add. If there is no Add custom connector button, stop: the plan does not include custom connectors and Isaac has to decide
 - [ ] **Step 9 [Isaac]:** On the phone, in the Claude app, ask "use Vault Capture to ping" three ways: typed, dictated with the mic button, and in voice mode. Report which of the three answered `pong`
 - [ ] **Step 10 [Terminal]:** Record the three results at the bottom of the spec under a new heading "Gate 1 result", commit
@@ -113,7 +113,7 @@ Nothing else is built until this passes. If voice mode cannot call tools, stop a
 **Interfaces:**
 - Produces: note op `{ t:"unnote", file:"ideas"|"lessons", text }`. Removes the entry equal to `flattenEntry(text)`. No-op if absent or if the text is empty
 
-- [ ] **Step 1:** Write failing tests in `test/model.test.js`:
+- [x] **Step 1:** Write failing tests in `test/model.test.js`:
 
 ```js
 test("unnote removes the matching entry and leaves the rest", () => {
@@ -132,9 +132,9 @@ test("unnote matches after flattening", () => {
 });
 ```
 
-- [ ] **Step 2:** `npm run test:model`, expect the four to fail
-- [ ] **Step 3:** Implement in `applyNoteOp`. Check the `indexOf` result against -1 before any `splice` (see the `splice(-1, 1)` warning in `CLAUDE.md`). The existing `if (op.t !== "note") return` guard has to let `unnote` through
-- [ ] **Step 4:** `npm test`, all pass. Bump `CACHE`, add the changelog entry, commit
+- [x] **Step 2:** `npm run test:model`, expect the four to fail
+- [x] **Step 3:** Implement in `applyNoteOp`. Check the `indexOf` result against -1 before any `splice` (see the `splice(-1, 1)` warning in `CLAUDE.md`). The existing `if (op.t !== "note") return` guard has to let `unnote` through
+- [x] **Step 4:** `npm test`, all pass. Bump `CACHE`, add the changelog entry, commit
 
 ---
 
@@ -150,8 +150,8 @@ test("unnote matches after flattening", () => {
   - `cleanTitle(title) -> string`. Removes `\ / : * ? " < > | # ^ [ ]` and control characters, collapses spaces, strips leading dots, cuts to 60 characters, trims. Empty result becomes `Untitled note`
   - `MAX_ITEMS = 12`, `MAX_TEXT = 4000`
 
-- [ ] **Step 1:** Write failing tests, one per rule above, using these exact cases: `cleanText("task", "- [ ] Call  them\nback")` is `"Call  them back"`; `cleanText("idea", "A" + EM + "B")` and `cleanText("idea", "A " + EM + " B")` are both `"A, B"`, where `EM` is `String.fromCharCode(0x2014)` so the character itself never appears in this repo; `cleanText("idea", "## Heading idea")` is `"Heading idea"`; `cleanText("lesson", "- point")` is `"point"`; `cleanText("note", "p1\r\n\r\np2")` is `"p1\n\np2"`; `cleanText("idea", "café [[Link]]")` is unchanged; `cleanTitle("a/b: c?")` is `"ab c"`; `cleanTitle("...")` and `cleanTitle("///")` are `"Untitled note"`; a 100 character title comes back 60 long
-- [ ] **Step 2:** Run `npm run test:capture`, expect fail. Implement. Run, expect pass. Commit
+- [x] **Step 1:** Write failing tests, one per rule above, using these exact cases: `cleanText("task", "- [ ] Call  them\nback")` is `"Call  them back"`; `cleanText("idea", "A" + EM + "B")` and `cleanText("idea", "A " + EM + " B")` are both `"A, B"`, where `EM` is `String.fromCharCode(0x2014)` so the character itself never appears in this repo; `cleanText("idea", "## Heading idea")` is `"Heading idea"`; `cleanText("lesson", "- point")` is `"point"`; `cleanText("note", "p1\r\n\r\np2")` is `"p1\n\np2"`; `cleanText("idea", "café [[Link]]")` is unchanged; `cleanTitle("a/b: c?")` is `"ab c"`; `cleanTitle("...")` and `cleanTitle("///")` are `"Untitled note"`; a 100 character title comes back 60 long
+- [x] **Step 2:** Run `npm run test:capture`, expect fail. Implement. Run, expect pass. Commit
 
 ---
 
@@ -169,8 +169,8 @@ test("unnote matches after flattening", () => {
   - URL is `https://api.github.com/repos/<repo>/contents/<path>` with each path segment through `encodeURIComponent`. GET adds `?ref=<branch>` and sends `Cache-Control: no-cache`. Base64 through `Buffer` with `utf8` both ways
   - `makeFakeGitHub(files) -> { fetch, files, failNextPut(path, status), calls }`. Same sha rule as `test/e2e.js`: sha1 of the text, PUT with a stale or missing sha on an existing file is 409, PUT with no sha on an existing path is 422
 
-- [ ] **Step 1:** Write failing tests: a round trip of text holding `é`, an en dash and `[[Link]]` comes back byte identical; `getFile` on a missing path is `null`; `putFile` with a stale sha is `"conflict"`; a 401 from the fake throws with code `github_auth`; a path with a space (`WU Ideas.md`) reaches the fake decoded correctly
-- [ ] **Step 2:** Fail, implement, pass, commit
+- [x] **Step 1:** Write failing tests: a round trip of text holding `é`, an en dash and `[[Link]]` comes back byte identical; `getFile` on a missing path is `null`; `putFile` with a stale sha is `"conflict"`; a 401 from the fake throws with code `github_auth`; a path with a space (`WU Ideas.md`) reaches the fake decoded correctly
+- [x] **Step 2:** Fail, implement, pass, commit
 
 ---
 
@@ -198,7 +198,7 @@ Behaviour the tests pin (the spec's write path):
 - Inbox: path `Inbox/<cleanTitle>.md`, body is the cleaned text plus one trailing newline. If the path exists with the same trimmed text: `already_there`. If it exists with different text: try `<title> 2` up to `<title> 20`
 - One file failing never stops the others. A thrown `github_auth` fails that file's items and the loop carries on
 
-- [ ] **Step 1:** Write failing tests:
+- [x] **Step 1:** Write failing tests:
   1. A mixed call (two tasks, an idea, a lesson, a note) lands each in the right file. The two tasks sit directly under the last existing task in `This week` with no blank line between. The idea is the first paragraph of its file with one blank line after it
   2. Replaying the identical call returns all `already_there`, and the fake records zero PUTs the second time
   3. `failNextPut("001 Tasks.md", 409)` once: the task still lands, and the content written includes a line added to the fake between the first GET and the retry
@@ -210,7 +210,7 @@ Behaviour the tests pin (the spec's write path):
   9. Two notes with the same title and different text become `Inbox/T.md` and `Inbox/T 2.md`. The same title and same text is `already_there`
   10. A file with no trailing newline and a file with an unknown `##` section both come through with every existing line intact
   11. `Lessons Learned.md` missing from the fake: the lesson fails with `file_missing` and the file is still absent
-- [ ] **Step 2:** Fail, implement, pass, commit
+- [x] **Step 2:** Fail, implement, pass, commit
 
 ---
 
@@ -232,8 +232,8 @@ Behaviour:
 - Then remove from the old place: a task with `del` in `item.section` (default `This week`), an idea or lesson with `unnote`, a note is never deleted and returns `left_in_inbox`
 - If the old line is not there, `removed` is `not_found`
 
-- [ ] **Step 1:** Write failing tests: idea to lesson moves the paragraph; task to idea removes the task line and keeps the list tight; note to task files the task and the Inbox file still exists; task from `This week` to `Today` leaves exactly one copy; the new place failing with three conflicts leaves the old place untouched; the removal failing after a successful filing returns `filed` plus `removed:"failed"` and both copies exist; running the same move twice ends in the same files as running it once
-- [ ] **Step 2:** Fail, implement, pass, commit
+- [x] **Step 1:** Write failing tests: idea to lesson moves the paragraph; task to idea removes the task line and keeps the list tight; note to task files the task and the Inbox file still exists; task from `This week` to `Today` leaves exactly one copy; the new place failing with three conflicts leaves the old place untouched; the removal failing after a successful filing returns `filed` plus `removed:"failed"` and both copies exist; running the same move twice ends in the same files as running it once
+- [x] **Step 2:** Fail, implement, pass, commit
 
 ---
 
