@@ -6,7 +6,11 @@ const { createServer } = require("./server.js");
 
 const CAPTURE_KEY = defineSecret("CAPTURE_KEY");
 
-const app = makeApp({ getKey: () => CAPTURE_KEY.value(), createServer });
+const app = makeApp({
+  // The stored secret can carry a trailing newline from how it was set.
+  getKey: () => CAPTURE_KEY.value().trim(),
+  createServer,
+});
 
 exports.capture = onRequest(
   {
