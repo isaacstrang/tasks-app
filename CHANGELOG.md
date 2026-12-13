@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.3.1, 13 December 2026
+
+Added:
+- A new note op in the model, `unnote`, which removes one entry from a note
+  file by its exact paragraph text and does nothing when the entry is not
+  there. It exists for the capture connector's `move` tool, which needs to
+  take an idea out of `WU Ideas.md` when it turns out to be a lesson.
+
+Notes:
+- Nothing in the app issues this op. The app still cannot edit, delete or
+  reorder a note entry, and that stays deliberate.
+- Idempotent like every other op, with a test, and a missing entry is pinned
+  not to steal the last one through `splice(-1, 1)`.
+
 ## v1.3.0, 16 November 2026
 
 Added:
