@@ -91,8 +91,8 @@ Nothing else is built until this passes. If voice mode cannot call tools, stop a
 **Interfaces:**
 - Produces: Firebase project alias `default`; secret `CAPTURE_KEY`; function `capture` in `us-central1`; route `POST /mcp/<CAPTURE_KEY>`; `createServer(deps)` in `server.js` returning an MCP server
 
-- [ ] **Step 1 [Terminal]:** `git switch -c capture-connector main`, then commit the spec and this plan
-- [ ] **Step 2 [Terminal]:** Create the project: `firebase projects:create vault-capture-<4 random letters> --display-name "Vault Capture"`. Write the id into `capture/.firebaserc`
+- [x] **Step 1 [Terminal]:** `git switch -c capture-connector main`, then commit the spec and this plan. Done 13 Dec 2026
+- [x] **Step 2 [Terminal]:** Create the project: `firebase projects:create vault-capture-<4 random letters> --display-name "Vault Capture"`. Write the id into `capture/.firebaserc`. Done 13 Dec 2026: the project id is `vault-capture-xuwf`, which is what `<id>` means everywhere below
 - [ ] **Step 3 [Browser]:** In the Firebase console, open the new project, choose Upgrade, select the Blaze plan and Isaac's existing billing account. Stop before the final confirm button and ask Isaac to confirm in chat, stating that it links billing and what the expected cost is (cents a month at most). Then set a budget alert of 1 dollar on that project in Google Cloud Billing
 - [ ] **Step 4 [Terminal]:** Create the key without showing it: `openssl rand -hex 32 | firebase functions:secrets:set CAPTURE_KEY --data-file=- --project <id>`
 - [ ] **Step 5 [Terminal]:** Write `server.js` with one tool, `ping`, no arguments, returning the text `pong`. Write `index.js`: `onRequest({ region:"us-central1", secrets:[CAPTURE_KEY], maxInstances:2, timeoutSeconds:30, memory:"256MiB", invoker:"public" })`. It answers only `POST /mcp/<key>`, compares the key with `crypto.timingSafeEqual`, and returns a bare 404 for everything else. A new stateless transport and server per request
