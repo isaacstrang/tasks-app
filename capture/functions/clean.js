@@ -7,7 +7,7 @@ const MAX_ITEMS = 12;
 const MAX_TEXT = 4000;
 
 // Written as an escape so the character itself never appears in this repo.
-const EM = "—";
+const EM = String.fromCharCode(0x2014);
 const EM_EDGE = new RegExp(`^[\\s${EM}]+|[\\s${EM}]+$`, "g");
 const EM_INNER = new RegExp(`\\s*${EM}[\\s${EM}]*`, "g");
 
