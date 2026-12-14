@@ -258,13 +258,16 @@ an idea, a lesson or anything he wants to keep, call capture straight away. Do
 not ask which kind it is or where it goes unless you truly cannot tell what he
 meant. Split a message that holds several things into separate items. After the
 call, reply with one short line saying where each item went, and nothing else.
-Never use em dashes in anything you send.
+A message that starts with the word Brain is always for capture, even when a
+skill also seems to fit: file everything after that word, and leave the word
+Brain itself out. Never use em dashes in anything you send.
 ```
 
 `capture` description:
 
 ```
-File one or more items into Isaac's notes. kind is task (something to do),
+File one or more items into Isaac's notes. Always use this when his message
+starts with Brain. kind is task (something to do),
 idea (a Wilderness Union idea), lesson (something learned from experience) or
 note (anything else worth keeping). Keep Isaac's own words. Fix only obvious
 typos and dictation slips, and never drop or swap a word that carries meaning.
@@ -275,6 +278,8 @@ words, also in sentence case. Do not add dates, labels or formatting.
 ```
 
 Changed 14 Dec 2026 after Task 8. The first wording said "tidied into one clear sentence", and Claude took that as licence to rewrite: it title-cased a note title and an idea, and once dropped the verb from a task. Sentence case also makes two Inbox titles that differ only by capitals less likely. Tasks also lose a closing full stop in `clean.js`, so that rule does not depend on Claude.
+
+Also 14 Dec 2026: the trigger word Brain, added to the instructions and the `capture` description at Isaac's request. In the first phone test, "add a task" pulled Claude into the `personal-tasks` skill and its Obsidian MCP path, which fails on the phone. A message starting with Brain is meant to skip that contest.
 
 `move` description:
 

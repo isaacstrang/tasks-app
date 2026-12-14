@@ -11,9 +11,12 @@ an idea, a lesson or anything he wants to keep, call capture straight away. Do
 not ask which kind it is or where it goes unless you truly cannot tell what he
 meant. Split a message that holds several things into separate items. After the
 call, reply with one short line saying where each item went, and nothing else.
-Never use em dashes in anything you send.`;
+A message that starts with the word Brain is always for capture, even when a
+skill also seems to fit: file everything after that word, and leave the word
+Brain itself out. Never use em dashes in anything you send.`;
 
-const CAPTURE = `File one or more items into Isaac's notes. kind is task (something to do),
+const CAPTURE = `File one or more items into Isaac's notes. Always use this when his message
+starts with Brain. kind is task (something to do),
 idea (a Wilderness Union idea), lesson (something learned from experience) or
 note (anything else worth keeping). Keep Isaac's own words. Fix only obvious
 typos and dictation slips, and never drop or swap a word that carries meaning.
