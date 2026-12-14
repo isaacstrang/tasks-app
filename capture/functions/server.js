@@ -21,8 +21,8 @@ idea (a Wilderness Union idea), lesson (something learned from experience) or
 note (anything else worth keeping). Keep Isaac's own words. Fix only obvious
 typos and dictation slips, and never drop or swap a word that carries meaning.
 Use sentence case: a capital on the first word and on names, nowhere else. A
-task starts with a verb, the one he used. Tasks go to This week unless he says
-today, in which case section is Today. A note needs a short plain title of a few
+task starts with a verb, the one he used. Tasks go to Today unless he names
+another section: this week, longer term or ice box. A note needs a short plain title of a few
 words, also in sentence case. Do not add dates, labels or formatting.`;
 
 const MOVE = `Fix an item that capture filed in the wrong place. Pass the original item
@@ -31,7 +31,7 @@ was filed in the Inbox stays there and is also filed in the new place.`;
 
 const kind = z.enum(["task", "idea", "lesson", "note"]);
 const section = z.enum(["Today", "This week", "Longer term", "Ice box"])
-  .optional().describe("Tasks only. Leave out for This week.");
+  .optional().describe("Tasks only. Leave out for Today.");
 const title = z.string().optional().describe("Notes only. A short plain title.");
 const item = z.object({ kind, text: z.string(), section, title });
 

@@ -39,7 +39,7 @@ If Cowork has no shell on the Mac with those logins, hand the [Terminal] tasks b
 - Every op is idempotent, and every new op gets an idempotency test
 - Git: work on branch `capture-connector` cut from `main`. Open a PR. Do not merge and do not push to `main` unless Isaac says "merge"
 - Deploying to Firebase and switching to the real vault each need Isaac's go-ahead in chat first
-- Tasks default to `This week`. `Today` only when Isaac says today
+- Tasks default to `This week` in the app and the skills. The connector defaults to `Today` (Isaac, 14 Dec 2026, see the note under Task 7 Step 2)
 - The connector never returns vault contents, and never deletes a file
 - Vault file names, exact: `001 Tasks.md`, `WU Ideas.md`, `Lessons Learned.md`, folder `Inbox/`
 
@@ -272,14 +272,16 @@ idea (a Wilderness Union idea), lesson (something learned from experience) or
 note (anything else worth keeping). Keep Isaac's own words. Fix only obvious
 typos and dictation slips, and never drop or swap a word that carries meaning.
 Use sentence case: a capital on the first word and on names, nowhere else. A
-task starts with a verb, the one he used. Tasks go to This week unless he says
-today, in which case section is Today. A note needs a short plain title of a few
+task starts with a verb, the one he used. Tasks go to Today unless he names
+another section: this week, longer term or ice box. A note needs a short plain title of a few
 words, also in sentence case. Do not add dates, labels or formatting.
 ```
 
 Changed 14 Dec 2026 after Task 8. The first wording said "tidied into one clear sentence", and Claude took that as licence to rewrite: it title-cased a note title and an idea, and once dropped the verb from a task. Sentence case also makes two Inbox titles that differ only by capitals less likely. Tasks also lose a closing full stop in `clean.js`, so that rule does not depend on Claude.
 
 Also 14 Dec 2026: the trigger word Brain, added to the instructions and the `capture` description at Isaac's request. In the first phone test, "add a task" pulled Claude into the `personal-tasks` skill and its Obsidian MCP path, which fails on the phone. A message starting with Brain is meant to skip that contest.
+
+Also 14 Dec 2026, after Task 9: a task with no section now goes to Today, for the connector only. Isaac chose this and chose to leave the app and the `personal-tasks` skill on This week. CLAUDE.md records it as a deliberate exception.
 
 `move` description:
 

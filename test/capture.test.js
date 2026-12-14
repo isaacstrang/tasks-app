@@ -166,16 +166,19 @@ test("capture: a mixed call lands each item in the right file, in the right shap
   const { fake, capture } = setup();
   const rs = await capture(MIXED);
   assert.deepStrictEqual(rs, [
-    { kind: "task", status: "filed", where: "001 Tasks.md > This week" },
-    { kind: "task", status: "filed", where: "001 Tasks.md > This week" },
+    { kind: "task", status: "filed", where: "001 Tasks.md > Today" },
+    { kind: "task", status: "filed", where: "001 Tasks.md > Today" },
     { kind: "idea", status: "filed", where: "WU Ideas.md" },
     { kind: "lesson", status: "filed", where: "Lessons Learned.md" },
     { kind: "note", status: "filed", where: "Inbox/Shuttle thoughts.md" },
   ]);
+  // No section named means Today, for the connector only (Isaac, 14 Dec 2026).
   // A tight list: straight under the last existing task, no blank line.
   assert.ok(fake.files[TASKS].includes(
-    "## This week\n\n- [ ] Book the shuttle\n- [ ] Email the outfitter\n" +
-    "- [ ] Call the parks office\n- [ ] Renew the trailer plate\n\n## Longer term\n"), fake.files[TASKS]);
+    "## Today\n\n- [ ] Pack the stove\n" +
+    "- [ ] Call the parks office\n- [ ] Renew the trailer plate\n\n## This week\n"), fake.files[TASKS]);
+  assert.ok(fake.files[TASKS].includes(
+    "## This week\n\n- [ ] Book the shuttle\n- [ ] Email the outfitter\n\n## Longer term\n"), fake.files[TASKS]);
   // Newest first, one blank line after it.
   assert.ok(fake.files[IDEAS].startsWith("A winter photo trip.\n\nSponsor local meetups."));
   assert.ok(fake.files[LESSONS].startsWith("Pack the spare paddle first.\n\n"));
@@ -220,7 +223,7 @@ test("capture: a task the Mac added in between is reported as already there, onc
   fake.failNextPut(TASKS, 409, files => {
     files[TASKS] = files[TASKS].replace("- [ ] Email the outfitter\n", "- [ ] Email the outfitter\n- [ ] Call the parks office\n");
   });
-  const rs = await capture([{ kind: "task", text: "Call the parks office" }]);
+  const rs = await capture([{ kind: "task", text: "Call the parks office", section: "This week" }]);
   assert.deepStrictEqual(statuses(rs), ["already_there"]);
   assert.strictEqual(count(fake.files[TASKS], "- [ ] Call the parks office"), 1);
 });
@@ -352,7 +355,7 @@ test("capture: a file the model would only tidy is not rewritten for nothing", a
   // No trailing newline and no Ice box heading: serialize would change both.
   const odd = TASKS_MD.replace("## Ice box\n\n", "").replace(/\n$/, "");
   const { fake, capture } = setup({ [TASKS]: odd });
-  const rs = await capture([{ kind: "task", text: "Book the shuttle" }]);
+  const rs = await capture([{ kind: "task", text: "Book the shuttle", section: "This week" }]);
   assert.deepStrictEqual(statuses(rs), ["already_there"]);
   assert.strictEqual(fake.puts().length, 0);
   assert.strictEqual(fake.files[TASKS], odd);
@@ -406,7 +409,7 @@ test("move: a task becomes an idea and the list stays tight", async () => {
   const r = await move(item, { kind: "idea" });
   assert.strictEqual(r.removed, "removed");
   assert.ok(fake.files[TASKS].includes(
-    "- [ ] Book the shuttle\n- [ ] Email the outfitter\n- [ ] Another one\n\n## Longer term"));
+    "- [ ] Pack the stove\n- [ ] Another one\n\n## This week"));
   assert.ok(!fake.files[TASKS].includes("winter photo"));
   assert.strictEqual(M.parseNote(fake.files[IDEAS])[0], item.text);
 });
@@ -423,7 +426,7 @@ test("move: a note becomes a task and the Inbox file stays", async () => {
 
 test("move: a task changes section and exactly one copy remains", async () => {
   const { fake, capture, move } = setup();
-  const item = { kind: "task", text: "Call the parks office" };
+  const item = { kind: "task", text: "Call the parks office", section: "This week" };
   await capture([item]);
   const puts = fake.puts().length;
   const r = await move(item, { kind: "task", section: "Today" });
@@ -435,7 +438,7 @@ test("move: a task changes section and exactly one copy remains", async () => {
 
 test("move: a task already in both sections ends with one copy", async () => {
   const { fake, move } = setup({ [TASKS]: TASKS_MD.replace("- [ ] Pack the stove\n", "- [ ] Pack the stove\n- [ ] Book the shuttle\n") });
-  const r = await move({ kind: "task", text: "Book the shuttle" }, { kind: "task", section: "Today" });
+  const r = await move({ kind: "task", text: "Book the shuttle", section: "This week" }, { kind: "task", section: "Today" });
   assert.deepStrictEqual([r.filed.status, r.removed], ["already_there", "removed"]);
   assert.strictEqual(count(fake.files[TASKS], "- [ ] Book the shuttle"), 1);
 });

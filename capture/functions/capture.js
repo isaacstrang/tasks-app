@@ -12,7 +12,9 @@ const TASKS = "001 Tasks.md";
 const NOTE_FILE = { idea: "WU Ideas.md", lesson: "Lessons Learned.md" };
 const INBOX = "Inbox";
 const MAX_SUFFIX = 20;
-const DEFAULT_SECTION = "This week";
+// Today, not This week: Isaac chose this for phone captures on 14 Dec 2026.
+// The Tasks app and the personal-tasks skill still default to This week, on purpose.
+const DEFAULT_SECTION = "Today";
 
 function makeCapture({ model, gh }){
   const M = model;

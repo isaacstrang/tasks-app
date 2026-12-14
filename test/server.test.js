@@ -68,16 +68,16 @@ test("server: capture files, answers in plain lines, and a replay is quiet", opt
   ] };
   const first = parts(await client.callTool({ name: "capture", arguments: args }));
   assert.deepStrictEqual(first.lines, [
-    "Task filed in 001 Tasks.md > This week",
+    "Task filed in 001 Tasks.md > Today",
     "Idea filed in WU Ideas.md",
     "Note filed in Inbox/Shuttle thoughts.md",
   ]);
   assert.deepStrictEqual(first.data.results.map(r => r.status), ["filed", "filed", "filed"]);
-  assert.ok(fake.files["001 Tasks.md"].includes("- [ ] Book the shuttle\n- [ ] Call the parks office\n"));
+  assert.ok(fake.files["001 Tasks.md"].includes("## Today\n\n- [ ] Call the parks office\n\n## This week\n\n- [ ] Book the shuttle\n"));
   assert.ok(fake.files["WU Ideas.md"].startsWith("A winter photo trip.\n\nAn old idea"));
   const puts = fake.puts().length;
   const again = parts(await client.callTool({ name: "capture", arguments: args }));
-  assert.deepStrictEqual(again.lines[0], "Task already in 001 Tasks.md > This week");
+  assert.deepStrictEqual(again.lines[0], "Task already in 001 Tasks.md > Today");
   assert.strictEqual(fake.puts().length, puts);
 }));
 
