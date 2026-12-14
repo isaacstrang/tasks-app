@@ -291,9 +291,9 @@ was filed in the Inbox stays there and is also filed in the new place.
 
 ### Task 8: Capture from the phone against the scratch repo [Isaac, Browser]
 
-- [ ] **Step 1 [Isaac]:** On the phone, say or type one message holding a task, an idea, a lesson and a plain note. Then say "that idea was actually a lesson"
-- [ ] **Step 2 [Browser]:** Open `github.com/isaacstrang/capture-scratch` and check each file: the task under This week in a tight list, the idea gone from `WU Ideas.md`, two lessons at the top of `Lessons Learned.md`, one new file in `Inbox/`. Report what is there and anything that looks off
-- [ ] **Step 3 [Isaac]:** Say whether Claude's replies were one short line with no follow-up questions. If not, the tool wording in Task 7 Step 2 is adjusted and redeployed before going on
+- [x] **Step 1 [Isaac]:** On the phone, say or type one message holding a task, an idea, a lesson and a plain note. Then say "that idea was actually a lesson"
+- [x] **Step 2 [Browser]:** Open `github.com/isaacstrang/capture-scratch` and check each file: the task under This week in a tight list, the idea gone from `WU Ideas.md`, two lessons at the top of `Lessons Learned.md`, one new file in `Inbox/`. Report what is there and anything that looks off
+- [x] **Step 3 [Isaac]:** Say whether Claude's replies were one short line with no follow-up questions. If not, the tool wording in Task 7 Step 2 is adjusted and redeployed before going on
 
 ---
 
