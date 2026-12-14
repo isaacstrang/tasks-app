@@ -147,6 +147,11 @@ New tasks default to **This week**, not Today. Today is reserved for what Isaac
 has actually committed to today, and defaulting to it makes the section
 meaningless. The `personal-tasks` skill uses the same default; keep them in step.
 
+**One deliberate exception:** the Vault Capture connector (`capture/`) files a
+task with no section named into **Today**. Isaac chose this on 14 Dec 2026 for
+phone captures, and chose to keep the app and the skill on This week. Do not
+"fix" either side to match the other without asking him.
+
 ## The note contract
 
 `WU Ideas.md` and `Lessons Learned.md` are **not** in the Tasks format.

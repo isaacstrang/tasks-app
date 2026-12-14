@@ -387,3 +387,25 @@ test("an entry with accented characters survives a round trip", () => {
   const e = M.applyAllNotes([], [{ t:"note", file:"ideas", text:"Café stop before the Nokomis put-in" }]);
   assert.strictEqual(M.serializeNote(e), "Café stop before the Nokomis put-in\n");
 });
+
+test("unnote removes the matching entry and leaves the rest", () => {
+  const e = M.applyAllNotes(["a", "b", "c"], [{ t:"unnote", text:"b" }]);
+  assert.deepEqual(e, ["a", "c"]);
+});
+
+test("unnote is idempotent", () => {
+  const ops = [{ t:"unnote", text:"b" }];
+  assert.deepEqual(M.applyAllNotes(M.applyAllNotes(["a","b"], ops), ops), ["a"]);
+});
+
+test("unnote on a missing entry removes nothing, including the last entry", () => {
+  assert.deepEqual(M.applyAllNotes(["a","b"], [{ t:"unnote", text:"zzz" }]), ["a","b"]);
+});
+
+test("unnote matches after flattening", () => {
+  assert.deepEqual(M.applyAllNotes(["one two"], [{ t:"unnote", text:"one\ntwo" }]), []);
+});
+
+test("unnote with empty text removes nothing", () => {
+  assert.deepEqual(M.applyAllNotes(["a","b"], [{ t:"unnote", text:"  " }]), ["a","b"]);
+});

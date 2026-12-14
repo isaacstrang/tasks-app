@@ -1,0 +1,14 @@
+{
+  "name": "vault-capture-functions",
+  "private": true,
+  "description": "MCP connector that files captures into the Obsidian vault repo",
+  "main": "index.js",
+  "engines": { "node": "22" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.1.0",
+    "firebase-admin": "^14.6.0",
+    "firebase-functions": "^7.4.0",
+    "zod": "^3.25.76"
+  }
+}
