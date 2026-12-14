@@ -49,6 +49,16 @@ test("clean: a task is one line with no checkbox", () => {
   assert.strictEqual(cleanText("task", "- [x] Done already"), "Done already");
 });
 
+test("clean: a task drops one closing full stop, like the tasks around it", () => {
+  assert.strictEqual(cleanText("task", "Call the bus company about Saturday."), "Call the bus company about Saturday");
+  assert.strictEqual(cleanText("task", "Call them back. \n"), "Call them back");
+  assert.strictEqual(cleanText("task", "Decide on the route..."), "Decide on the route...");
+  assert.strictEqual(cleanText("task", "Ask about 2.5 km loop"), "Ask about 2.5 km loop");
+  assert.strictEqual(cleanText("idea", "A sunrise paddle series."), "A sunrise paddle series.");
+  assert.strictEqual(cleanText("lesson", "Pack the fuel the night before."), "Pack the fuel the night before.");
+  assert.strictEqual(cleanText("note", "Bring two tarps."), "Bring two tarps.");
+});
+
 test("clean: an em dash becomes a comma, with or without spaces round it", () => {
   assert.strictEqual(cleanText("idea", "A" + EM + "B"), "A, B");
   assert.strictEqual(cleanText("idea", "A " + EM + " B"), "A, B");
@@ -74,7 +84,7 @@ test("clean: accents, wikilinks and other punctuation pass through", () => {
 });
 
 test("clean: cleaning twice changes nothing more", () => {
-  for (const [kind, s] of [["task", "- [ ] - [ ] x " + EM + " y"], ["idea", "# - idea"], ["note", " a\r\nb "]]){
+  for (const [kind, s] of [["task", "- [ ] - [ ] x " + EM + " y"], ["task", "x."], ["task", "x.."], ["idea", "# - idea"], ["note", " a\r\nb "]]){
     const once = cleanText(kind, s);
     assert.strictEqual(cleanText(kind, once), once);
   }

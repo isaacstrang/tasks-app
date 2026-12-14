@@ -19,8 +19,10 @@ function cleanText(kind, text){
   let s = noEmDash(String(text == null ? "" : text).replace(/\r\n?/g, "\n"));
   if (kind === "task"){
     // One task is one line. A checkbox Claude included would otherwise land
-    // inside the task text.
-    return s.replace(/\s*\n\s*/g, " ").trim().replace(/^([-*]\s+\[[ xX]\]\s*)+/, "").trim();
+    // inside the task text. Tasks in the file carry no closing full stop, so
+    // one is dropped. An ellipsis is kept, since it was meant.
+    return s.replace(/\s*\n\s*/g, " ").trim().replace(/^([-*]\s+\[[ xX]\]\s*)+/, "").trim()
+      .replace(/(?<!\.)\.$/, "").trim();
   }
   if (kind === "idea" || kind === "lesson"){
     // The note files have no headings and no lists. Flattening to a single

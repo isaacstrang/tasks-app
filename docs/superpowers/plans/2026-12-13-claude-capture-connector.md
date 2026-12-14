@@ -266,11 +266,15 @@ Never use em dashes in anything you send.
 ```
 File one or more items into Isaac's notes. kind is task (something to do),
 idea (a Wilderness Union idea), lesson (something learned from experience) or
-note (anything else worth keeping). Write each item in Isaac's own words, tidied
-into one clear sentence or paragraph. Tasks start with a verb and go to This
-week unless he says today, in which case section is Today. A note needs a short
-plain title of a few words. Do not add dates, labels or formatting.
+note (anything else worth keeping). Keep Isaac's own words. Fix only obvious
+typos and dictation slips, and never drop or swap a word that carries meaning.
+Use sentence case: a capital on the first word and on names, nowhere else. A
+task starts with a verb, the one he used. Tasks go to This week unless he says
+today, in which case section is Today. A note needs a short plain title of a few
+words, also in sentence case. Do not add dates, labels or formatting.
 ```
+
+Changed 14 Dec 2026 after Task 8. The first wording said "tidied into one clear sentence", and Claude took that as licence to rewrite: it title-cased a note title and an idea, and once dropped the verb from a task. Sentence case also makes two Inbox titles that differ only by capitals less likely. Tasks also lose a closing full stop in `clean.js`, so that rule does not depend on Claude.
 
 `move` description:
 
