@@ -98,9 +98,9 @@ Nothing else is built until this passes. If voice mode cannot call tools, stop a
 - [x] **Step 5 [Terminal]:** Write `server.js` with one tool, `ping`, no arguments, returning the text `pong`. Write `index.js`: `onRequest({ region:"us-central1", secrets:[CAPTURE_KEY], maxInstances:2, timeoutSeconds:30, memory:"256MiB", invoker:"public" })`. It answers only `POST /mcp/<key>`, compares the key with `crypto.timingSafeEqual`, and returns a bare 404 for everything else. A new stateless transport and server per request
 - [x] **Step 6 [Terminal]:** Write `connector-url.sh`: reads the secret with `firebase functions:secrets:access CAPTURE_KEY`, builds `https://us-central1-<id>.cloudfunctions.net/capture/mcp/<key>`, pipes it to `pbcopy`, and prints only "Connector address copied to clipboard"
 - [x] **Step 7 [Terminal]:** Ask Isaac for the go-ahead, then `cd capture && firebase deploy --only functions`. Verify: `curl -s -o /dev/null -w "%{http_code}" -X POST <function url>/mcp/wrong` prints `404`
-- [ ] **Step 8 [Browser + Isaac]:** Cowork opens claude.ai, Settings, Connectors, Add custom connector, names it `Vault Capture`, and stops with the address field focused. Isaac runs `capture/scripts/connector-url.sh` in his terminal, pastes into the field and clicks Add. If there is no Add custom connector button, stop: the plan does not include custom connectors and Isaac has to decide
-- [ ] **Step 9 [Isaac]:** On the phone, in the Claude app, ask "use Vault Capture to ping" three ways: typed, dictated with the mic button, and in voice mode. Report which of the three answered `pong`
-- [ ] **Step 10 [Terminal]:** Record the three results at the bottom of the spec under a new heading "Gate 1 result", commit
+- [x] **Step 8 [Browser + Isaac]:** Cowork opens claude.ai, Settings, Connectors, Add custom connector, names it `Vault Capture`, and stops with the address field focused. Isaac runs `capture/scripts/connector-url.sh` in his terminal, pastes into the field and clicks Add. If there is no Add custom connector button, stop: the plan does not include custom connectors and Isaac has to decide
+- [x] **Step 9 [Isaac]:** On the phone, in the Claude app, ask "use Vault Capture to ping" three ways: typed, dictated with the mic button, and in voice mode. Report which of the three answered `pong`
+- [x] **Step 10 [Terminal]:** Record the three results at the bottom of the spec under a new heading "Gate 1 result", commit
 
 ---
 
@@ -247,8 +247,8 @@ Behaviour:
 - Consumes: `makeCapture` (Task 5, 6), `makeGitHub` (Task 4)
 - Produces: tools `capture` and `move` on the deployed function. `ping` is removed
 
-- [ ] **Step 1:** `extract-model.js` reads `index.html`, extracts the region with the same regex as `test/model.js`, and writes `capture/functions/model.generated.js` exporting the same names. It exits non-zero if the markers are missing. Add it to `capture/firebase.json` as the functions `predeploy` hook
-- [ ] **Step 2:** `server.js`: register the two tools with zod schemas matching the Item and `to` shapes. Tool results are the JSON results plus one plain line per item, for example `Task filed in 001 Tasks.md > This week`. Use this wording exactly.
+- [x] **Step 1:** `extract-model.js` reads `index.html`, extracts the region with the same regex as `test/model.js`, and writes `capture/functions/model.generated.js` exporting the same names. It exits non-zero if the markers are missing. Add it to `capture/firebase.json` as the functions `predeploy` hook
+- [x] **Step 2:** `server.js`: register the two tools with zod schemas matching the Item and `to` shapes. Tool results are the JSON results plus one plain line per item, for example `Task filed in 001 Tasks.md > This week`. Use this wording exactly.
 
 Server instructions:
 
@@ -280,7 +280,7 @@ exactly as you sent it to capture, and where it should go instead. A note that
 was filed in the Inbox stays there and is also filed in the new place.
 ```
 
-- [ ] **Step 3:** `index.js`: secrets `CAPTURE_KEY` and `VAULT_TOKEN`, string params `VAULT_REPO` and `VAULT_BRANCH` from `capture/functions/.env`. Build `makeGitHub` with global `fetch` and `makeCapture` with `require("./model.generated.js")`
+- [x] **Step 3:** `index.js`: secrets `CAPTURE_KEY` and `VAULT_TOKEN`, string params `VAULT_REPO` and `VAULT_BRANCH` from `capture/functions/.env`. Build `makeGitHub` with global `fetch` and `makeCapture` with `require("./model.generated.js")`
 - [ ] **Step 4:** Scratch repo: `gh repo create capture-scratch --private`, seeded with three synthetic files: `WU Ideas.md` and `Lessons Learned.md` copied from `test/fixtures/ideas.md` and `test/fixtures/lessons.md`, and a `001 Tasks.md` holding `# Tasks`, the five section headings from `CLAUDE.md`, and two made-up tasks under This week. Set `.env` to `VAULT_REPO=isaacstrang/capture-scratch` and its default branch
 - [ ] **Step 5 [Browser + Isaac]:** Cowork opens GitHub, Settings, Developer settings, Fine-grained tokens, Generate new token. Name `vault-capture-scratch`, expiry 7 days, Only select repositories: `capture-scratch`, Repository permissions: Contents read and write, nothing else. Cowork stops before Generate. Isaac clicks Generate and copies the token. In his terminal he runs `firebase functions:secrets:set VAULT_TOKEN --project <id>` and pastes at the hidden prompt
 - [ ] **Step 6:** With Isaac's go-ahead, `cd capture && firebase deploy --only functions`

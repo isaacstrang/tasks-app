@@ -324,3 +324,18 @@ Each step is cheap and can stop the one after it.
 - `CLAUDE.md`: the Markdown contract, the note contract and the sync model
 - `docs/superpowers/specs/2026-08-20-notes-capture-design.md`
 - The `personal-tasks` and `notes-system` skills
+
+## Gate 1 result
+
+14 December 2026, reported by Isaac. The do-nothing connector was added to
+Claude as a custom connector, and "use Vault Capture to ping" returned `pong`
+all three ways on the phone:
+
+| How | Result |
+|---|---|
+| Typed | pong |
+| Dictated with the mic button | pong |
+| Voice mode | pong |
+
+So custom connectors are available on his plan and voice mode does call tools.
+The dictation fallback is not needed and the build carries on as designed.

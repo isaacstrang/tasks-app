@@ -6,7 +6,7 @@
   "scripts": {
     "test": "npm run test:model && npm run test:capture && npm run test:e2e",
     "test:model": "node --test test/model.test.js",
-    "test:capture": "node --test test/capture.test.js",
+    "test:capture": "node --test test/capture.test.js test/server.test.js",
     "test:e2e": "node test/e2e.js",
     "shots": "SHOTS=1 node test/e2e.js",
     "serve": "python3 -m http.server 8081"
